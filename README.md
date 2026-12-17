@@ -1,8 +1,7 @@
 # Fleet Dashboard
 
 A local web dashboard and backend controller for managing, monitoring and running
-commands over SSH across many Windows 11 Pro machines (designed for ~22 laptops on a
-LAN). Built with FastAPI + asyncssh on the backend and React + TypeScript + Tailwind on
+commands over SSH across many Windows Pro machines. Built with FastAPI + asyncssh on the backend and React + TypeScript + Tailwind on
 the frontend.
 
 ## Features
