@@ -1,0 +1,16 @@
+{
+  "extension_id": "koccgpapcmnpikpnelhoiopakandghpc",
+  "source": "example - replace with values captured from your own Chrome profile",
+  "captured_at": "YYYY-MM-DD",
+  "values": {
+    "Bookmarks": "[]",
+    "ColorSheme": "{\"mode\":\"midnight\",\"colors\":{\"background\":\"#162635\",\"primary\":\"#1a4a9e\",\"secondary\":\"#243d51\",\"accent\":\"#00ddff\",\"text\":\"#eae6da\"}}",
+    "Setting": "true",
+    "dragFuntion": "false",
+    "groupFolding": "false",
+    "hideLinkIcons": "false",
+    "hideMenuIcons": "true",
+    "hideTips": "true",
+    "openLink": "\"_self\""
+  }
+}

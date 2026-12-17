@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-mode="dark" data-palette="default">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fleet Dashboard</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script>
+      (function () {
+        try {
+          var stored = JSON.parse(localStorage.getItem("fleet-theme") || "null") || {};
+          var mode = stored.mode === "light" || stored.mode === "system" ? stored.mode : "dark";
+          var dark = mode === "system"
+            ? window.matchMedia("(prefers-color-scheme: dark)").matches
+            : mode !== "light";
+          var palette = ["default", "emerald", "violet", "amber", "rose", "custom"].indexOf(stored.palette) >= 0
+            ? stored.palette
+            : "default";
+          var root = document.documentElement;
+          var resolved = dark ? "dark" : "light";
+          root.dataset.mode = resolved;
+          root.dataset.palette = palette;
+          root.style.colorScheme = resolved;
+          root.classList.toggle("dark", dark);
+          var hex = /^#?[0-9a-f]{6}$/i.test(stored.accent || "") ? String(stored.accent).replace("#", "") : "";
+          if (palette === "custom" && hex) {
+            var r = parseInt(hex.slice(0, 2), 16);
+            var g = parseInt(hex.slice(2, 4), 16);
+            var b = parseInt(hex.slice(4, 6), 16);
+            var channel = function (v) {
+              var s = v / 255;
+              return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+            };
+            var lum = 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+            var text = [r, g, b];
+            if (dark && lum < 0.35) text = [r, g, b].map(function (v) { return Math.round(v + (255 - v) * 0.45); });
+            if (!dark && lum > 0.35) text = [r, g, b].map(function (v) { return Math.round(v * 0.62); });
+            root.style.setProperty("--c-accent", r + " " + g + " " + b);
+            root.style.setProperty("--c-accent-text", text.join(" "));
+            root.style.setProperty("--c-accent-fg", lum > 0.55 ? "15 23 42" : "255 255 255");
+          }
+        } catch (error) {
+          /* ignore theme bootstrap errors */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
