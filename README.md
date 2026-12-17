@@ -343,3 +343,7 @@ no live hosts required.
   to make casual bypass inconvenient and auditable.
 - `data/secrets.enc.json`, `.env`, `data/hosts.json` and the proxy CA/token in
   `data/proxy/` should be backed up securely and never committed to source control.
+
+## License
+
+MIT — see [LICENSE](LICENSE).
